@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多游戏积分榜</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <h1>多游戏积分榜</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="showImportModal()">导入数据</button>
+                <button class="btn btn-secondary" onclick="exportData()">导出数据</button>
+            </div>
+        </header>
+
+        <!-- 标签页 -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="players">玩家管理</button>
+            <button class="tab" data-tab="games">游戏管理</button>
+            <button class="tab" data-tab="scores">积分管理</button>
+            <button class="tab" data-tab="leaderboard">积分榜</button>
+            <button class="tab" data-tab="logs">操作日志</button>
+        </nav>
+
+        <!-- 玩家管理 -->
+        <section id="players" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2>玩家列表</h2>
+                    <button class="btn btn-primary" onclick="showAddPlayerModal()">添加玩家</button>
+                </div>
+                <div class="card-body">
+                    <div id="players-list" class="list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 游戏管理 -->
+        <section id="games" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>游戏列表</h2>
+                    <button class="btn btn-primary" onclick="showAddGameModal()">添加游戏</button>
+                </div>
+                <div class="card-body">
+                    <div id="games-list" class="list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 积分管理 -->
+        <section id="scores" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>积分配置</h2>
+                </div>
+                <div class="card-body">
+                    <form id="score-form" class="form-grid">
+                        <div class="form-group">
+                            <label>选择游戏</label>
+                            <select id="score-game" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>选择玩家</label>
+                            <select id="score-player" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>积分变动</label>
+                            <input type="number" id="score-change" required placeholder="正数增加，负数扣减">
+                        </div>
+                        <button type="submit" class="btn btn-primary">提交</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 积分榜 -->
+        <section id="leaderboard" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>积分榜</h2>
+                    <div class="time-filter">
+                        <select id="leaderboard-game">
+                            <option value="">全部游戏</option>
+                        </select>
+                        <select id="leaderboard-range">
+                            <option value="all">全部时间</option>
+                            <option value="today">今日</option>
+                            <option value="month">本月</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="loadLeaderboard()">查询</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="leaderboard-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 操作日志 -->
+        <section id="logs" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>操作日志</h2>
+                    <button class="btn btn-secondary" onclick="loadLogs()">刷新</button>
+                </div>
+                <div class="card-body">
+                    <div id="logs-list" class="list"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
